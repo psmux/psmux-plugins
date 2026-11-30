@@ -320,7 +320,7 @@ try {
                         # psmux's new-window cannot create at a free index directly
                         # (tmux can), so create detached at the next free slot and
                         # move the window to its saved index afterwards.
-                        $newWinArgs = @('-d', '-t', $sessionName, '-c', $winDir)
+                        $newWinArgs = @('-d', '-t', "${sessionName}:", '-c', $winDir)
                         if ($win.name) { $newWinArgs += @('-n', $win.name) }
                         $winPaneId = Get-PaneId (& $PSMUX new-window @newWinArgs -P -F '#{pane_id}' 2>&1)
                         if (-not $winPaneId) { continue }
@@ -413,9 +413,9 @@ try {
                 $env:USERPROFILE
             }
 
-            $newWinArgs = @("-t", $sessionName, "-c", $winDir)
+            $newWinArgs = @("-t", "${sessionName}:", "-c", $winDir)
             if ($win.name) {
-                $newWinArgs = @("-t", $sessionName, "-n", $win.name, "-c", $winDir)
+                $newWinArgs = @("-t", "${sessionName}:", "-n", $win.name, "-c", $winDir)
             }
             $winPaneId = Get-PaneId (& $PSMUX new-window @newWinArgs -P -F '#{pane_id}' 2>&1)
             $windowPaneIds += $winPaneId
